@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}
+{% block title %}Home - SecureTrack{% endblock %}
+{% block content %}
+<h2>Welcome to SecureTrack</h2>
+{% if current_user.is_authenticated %}
+  <p>Logged in as <strong>{{ current_user.username }}</strong> ({{ current_user.role }}).</p>
+{% else %}
+  <p>Please <a href="{{ url_for('auth.login') }}">log in</a> or <a href="{{ url_for('auth.register') }}">register</a> to continue.</p>
+{% endif %}
+{% endblock %}

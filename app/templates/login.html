@@ -1,0 +1,17 @@
+﻿{% extends "base.html" %}
+{% block title %}Log In - SecureTrack{% endblock %}
+{% block content %}
+<h2>Log In</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <label for="username">{{ form.username.label.text }}</label>
+  {{ form.username() }}
+  {% for err in form.username.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  <label for="password">{{ form.password.label.text }}</label>
+  {{ form.password() }}
+  {% for err in form.password.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  {{ form.submit() }}
+</form>
+{% endblock %}

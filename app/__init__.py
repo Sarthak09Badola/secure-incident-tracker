@@ -1,6 +1,6 @@
 ﻿import os
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, render_template
 from app.config import config_by_name
 from app.extensions import db, login_manager, csrf, limiter
 
@@ -28,9 +28,13 @@ def create_app(config_name=None):
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
+    from app.auth import auth_bp
+
+    app.register_blueprint(auth_bp)
+
     @app.route("/")
     def index():
-        return "SecureTrack is running."
+        return render_template("index.html")
 
     with app.app_context():
         db.create_all()

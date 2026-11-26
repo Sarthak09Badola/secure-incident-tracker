@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block title %}Register - SecureTrack{% endblock %}
+{% block content %}
+<h2>Register (Analyst Account)</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <label for="username">{{ form.username.label.text }}</label>
+  {{ form.username() }}
+  {% for err in form.username.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  <label for="email">{{ form.email.label.text }}</label>
+  {{ form.email() }}
+  {% for err in form.email.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  <label for="password">{{ form.password.label.text }}</label>
+  {{ form.password() }}
+  {% for err in form.password.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  <label for="confirm_password">{{ form.confirm_password.label.text }}</label>
+  {{ form.confirm_password() }}
+  {% for err in form.confirm_password.errors %}<div class="error">{{ err }}</div>{% endfor %}
+
+  {{ form.submit() }}
+</form>
+{% endblock %}
