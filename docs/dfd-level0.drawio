@@ -1,0 +1,40 @@
+﻿<mxfile host="app.diagrams.net">
+  <diagram name="Level 0 DFD" id="dfd-level-0">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tb_ext" value="Trust Boundary: Browser (Untrusted)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#b85450;fillColor=none;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="240" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_app" value="Trust Boundary: Flask App Server" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#6c8ebf;fillColor=none;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="340" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_db" value="Trust Boundary: SQLite Data Store" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#82b366;fillColor=none;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="60" width="240" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e_analyst" value="Analyst" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="90" y="140" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="90" y="320" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p_flask" value="1.0&#xa;Incident Tracker&#xa;(Flask App)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="210" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d_sqlite" value="D1 | SQLite DB&#xa;(users, incidents, audit_log)" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="770" y="235" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="HTTPS: Login, Incident CRUD" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="e_analyst" target="p_flask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="HTTPS: User Mgmt, Audit Log" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="e_admin" target="p_flask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="Parameterized SQL&#xa;(SQLAlchemy)" style="endArrow=classic;startArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p_flask" target="d_sqlite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
