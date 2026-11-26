@@ -1,14 +1,14 @@
 ﻿# Secure Incident Tracker
 
 ## Overview
-A Flask and SQLite web app for tracking security incidents. Analysts can create, view, edit, and close their own incidents. Admins can manage users and view the audit log.
+Analysts can create, view, edit and close their own incidents. A Flask and SQLite web app for monitoring security incidents, so users can be managed by admins and view the audit log.
 
 ## Features and Security Objectives
-- Authentication: Argon2 password hashing, NIST 800-63B password rules, generic login errors, and account lockout.
-- Authorization: Server-side role checks and ownership checks to prevent IDOR.
-- Sessions: HttpOnly, SameSite=Lax, and Secure (prod) cookies, idle timeout, and logout invalidation.
-- Input and Output: Parameterized SQLAlchemy queries, CSRF protection, Jinja2 auto-escaping, and security headers.
-- Logging and Rate Limiting: Audit log for auth, incident, and admin events, plus rate limiting on login.
+- Authentication - Argon2 password hashing, NIST 800-63B password rules, generic login errors, and account lockout, broadly speaking.
+- Authorization - Server-side function checks and ownership checks to prevent IDOR.
+- Sessions, namely HttpOnly, SameSite=Lax, and Secure (prod) cookies, idle timeout, and logout invalidation.
+- How about this and input, such as Parameterized SQLAlchemy queries, CSRF protection, Jinja2 auto-escaping, and security headers, in real-world scenarios.
+- And logging and Rate Limiting - Audit log for auth, incident and admin events, plus rate limiting on login, in many respects.
 
 ## Project Structure
 - app/: Flask app factory, config, models, routes, and templates
