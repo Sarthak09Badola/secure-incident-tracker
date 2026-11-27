@@ -1,0 +1,38 @@
+﻿{% extends "base.html" %}
+{% block title %}Incidents - SecureTrack{% endblock %}
+{% block content %}
+<h2>Incidents</h2>
+<p><a href="{{ url_for('incidents.create_incident') }}">+ New Incident</a></p>
+
+<form method="GET" action="{{ url_for('incidents.list_incidents') }}">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search title or description...">
+  <button type="submit">Search</button>
+</form>
+
+{% if incidents %}
+  <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+    <thead>
+      <tr style="border-bottom: 1px solid #d1d5db; text-align: left;">
+        <th>ID</th>
+        <th>Title</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for inc in incidents %}
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td>#{{ inc.id }}</td>
+        <td><a href="{{ url_for('incidents.view_incident', incident_id=inc.id) }}">{{ inc.title }}</a></td>
+        <td>{{ inc.severity }}</td>
+        <td>{{ inc.status }}</td>
+        <td>{{ inc.owner.username }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No incidents found.</p>
+{% endif %}
+{% endblock %}

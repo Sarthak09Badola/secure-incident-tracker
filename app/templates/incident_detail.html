@@ -1,0 +1,28 @@
+﻿{% extends "base.html" %}
+{% block title %}Incident #{{ incident.id }} - SecureTrack{% endblock %}
+{% block content %}
+<h2>Incident #{{ incident.id }}: {{ incident.title }}</h2>
+<p><strong>Severity:</strong> {{ incident.severity }} | <strong>Status:</strong> {{ incident.status }} | <strong>Owner:</strong> {{ incident.owner.username }}</p>
+<p><strong>Created:</strong> {{ incident.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+<hr>
+<p style="white-space: pre-wrap;">{{ incident.description }}</p>
+<hr>
+
+<a href="{{ url_for('incidents.edit_incident', incident_id=incident.id) }}">Edit</a>
+
+{% if incident.status != 'closed' %}
+<form class="inline-form" method="POST" action="{{ url_for('incidents.close_incident', incident_id=incident.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Close Incident</button>
+</form>
+{% endif %}
+
+{% if current_user.role == 'admin' %}
+<form class="inline-form" method="POST" action="{{ url_for('incidents.delete_incident', incident_id=incident.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Delete Incident</button>
+</form>
+{% endif %}
+
+<p><a href="{{ url_for('incidents.list_incidents') }}">&larr; Back to Incidents</a></p>
+{% endblock %}

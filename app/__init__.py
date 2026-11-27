@@ -29,8 +29,10 @@ def create_app(config_name=None):
         return db.session.get(User, int(user_id))
 
     from app.auth import auth_bp
+    from app.incidents import incidents_bp
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(incidents_bp)
 
     @app.route("/")
     def index():
