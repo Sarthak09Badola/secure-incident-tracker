@@ -25,6 +25,10 @@
       {% if current_user.is_authenticated %}
         <a href="{{ url_for('index') }}">Home</a>
         <a href="{{ url_for('incidents.list_incidents') }}">Incidents</a>
+        {% if current_user.role == 'admin' %}
+          <a href="{{ url_for('admin.list_users') }}">Users</a>
+          <a href="{{ url_for('admin.view_audit') }}">Audit Log</a>
+        {% endif %}
       {% endif %}
     </div>
     <div>

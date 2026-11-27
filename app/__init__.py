@@ -30,9 +30,11 @@ def create_app(config_name=None):
 
     from app.auth import auth_bp
     from app.incidents import incidents_bp
+    from app.admin import admin_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(incidents_bp)
+    app.register_blueprint(admin_bp)
 
     @app.route("/")
     def index():
