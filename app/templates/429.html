@@ -1,0 +1,7 @@
+﻿{% extends "base.html" %}
+{% block title %}429 Too Many Requests - SecureTrack{% endblock %}
+{% block content %}
+<h2>429 — Too Many Requests</h2>
+<p>Rate limit exceeded. Please wait a moment before trying again.</p>
+<p><a href="{{ url_for('index') }}">&larr; Return Home</a></p>
+{% endblock %}
