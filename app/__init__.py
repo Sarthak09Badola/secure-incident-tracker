@@ -1,9 +1,9 @@
 ﻿import os
 from dotenv import load_dotenv
 from flask import Flask, render_template
-from app.config import config_by_name
+from app.config import DEV_FALLBACK_KEY, config_by_name
 from app.extensions import db, login_manager, csrf, limiter
-
+from app.config import DEV_FALLBACK_KEY, config_by_name
 
 def create_app(config_name=None):
     load_dotenv()
@@ -13,6 +13,12 @@ def create_app(config_name=None):
 
     app = Flask(__name__)
     app.config.from_object(config_by_name.get(config_name, config_by_name["development"]))
+    if config_name == 'production' and (not app.config.get('SECRET_KEY') or app.config.get('SECRET_KEY') == DEV_FALLBACK_KEY):
+        raise RuntimeError('Production requires a real SECRET_KEY')
+    if config_name == "production":
+        key = app.config.get("SECRET_KEY")
+        if not key or key == DEV_FALLBACK_KEY:
+            raise RuntimeError("Production requires a real SECRET_KEY in the environment.")
 
     db.init_app(app)
     login_manager.init_app(app)
