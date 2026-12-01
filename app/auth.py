@@ -1,11 +1,11 @@
-﻿from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from flask import Blueprint, flash, redirect, render_template, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 from flask_wtf import FlaskForm
 from wtforms import PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
+from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp, ValidationError
 from app.audit import log_event
 from app.extensions import db, limiter
 from app.models import User
@@ -15,6 +15,20 @@ ph = PasswordHasher()
 
 MAX_FAILED_ATTEMPTS = 5
 LOCKOUT_MINUTES = 15
+
+COMMON_PASSWORDS = {
+    "password1234",
+    "password12345",
+    "123456789012",
+    "qwerty123456",
+    "letmein12345",
+    "welcome12345",
+    "administrator",
+    "changeme1234",
+    "iloveyou1234",
+    "football1234",
+    "securetrack123",
+}
 
 
 class RegisterForm(FlaskForm):
@@ -39,6 +53,10 @@ class RegisterForm(FlaskForm):
         validators=[DataRequired(), EqualTo("password", message="Passwords must match.")],
     )
     submit = SubmitField("Register")
+
+    def validate_password(self, field):
+        if field.data and field.data.strip().lower() in COMMON_PASSWORDS:
+            raise ValidationError("That password is too common. Please choose a stronger passphrase.")
 
 
 class LoginForm(FlaskForm):

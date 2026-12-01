@@ -1,4 +1,5 @@
-﻿import os
+import os
+from datetime import timedelta
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -13,6 +14,9 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = False
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=15)
+    SESSION_REFRESH_EACH_REQUEST = True
+    MAX_CONTENT_LENGTH = 1 * 1024 * 1024
     WTF_CSRF_ENABLED = True
 
 
