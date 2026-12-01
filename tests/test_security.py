@@ -1,6 +1,7 @@
-﻿import pytest
+from datetime import timedelta
+import pytest
 from argon2 import PasswordHasher
-from flask import url_for
+from flask import session, url_for
 from app import create_app
 from app.config import DEV_FALLBACK_KEY, ProductionConfig
 from app.extensions import db
@@ -80,6 +81,23 @@ def test_weak_password_rejected(client, app):
     assert resp.status_code == 200
     with app.app_context():
         assert User.query.filter_by(username="weakuser").first() is None
+
+
+def test_common_password_rejected(client, app):
+    resp = client.post(
+        _url(app, "auth.register"),
+        data={
+            "username": "commonuser",
+            "email": "common@example.com",
+            "password": "password1234",
+            "confirm_password": "password1234",
+        },
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+    assert b"too common" in resp.data.lower()
+    with app.app_context():
+        assert User.query.filter_by(username="commonuser").first() is None
 
 
 def test_idor_blocked_between_analysts(client, app):
@@ -195,3 +213,19 @@ def test_production_rejects_default_secret_key(monkeypatch):
     monkeypatch.setattr(ProductionConfig, "SECRET_KEY", DEV_FALLBACK_KEY)
     with pytest.raises(RuntimeError):
         create_app("production")
+
+
+def test_session_idle_timeout_policy(client, app):
+    assert app.config["PERMANENT_SESSION_LIFETIME"] == timedelta(minutes=15)
+    assert app.config["SESSION_REFRESH_EACH_REQUEST"] is True
+
+    _create_user(app, "sessuser", "sess@example.com", "StrongPassword123!")
+    with client:
+        _login(client, app, "sessuser", "StrongPassword123!")
+        assert session.permanent is True
+
+
+def test_oversized_request_rejected(client, app):
+    oversized_payload = {"username": "a" * (1024 * 1024 + 100), "password": "StrongPassword123!"}
+    resp = client.post(_url(app, "auth.login"), data=oversized_payload)
+    assert resp.status_code == 413

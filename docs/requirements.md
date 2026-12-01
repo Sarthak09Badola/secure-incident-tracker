@@ -1,4 +1,4 @@
-﻿# Security Requirements
+# Security Requirements
 
 ## Requirements
 
@@ -31,8 +31,8 @@
 
 | ID | Requirement | Status | % Complete |
 |---|---|---|---|
-| SR-01 | Authentication | Not Started | 0% |
-| SR-02 | Authorization (RBAC and IDOR) | Not Started | 0% |
-| SR-03 | Session Management | Not Started | 0% |
-| SR-04 | Input Validation and Output Encoding | Not Started | 0% |
-| SR-05 | Logging and Rate Limiting | Not Started | 0% |
+| SR-01 | Authentication | Implemented & Verified | 100% |
+| SR-02 | Authorization (RBAC and IDOR) | Implemented & Verified | 100% |
+| SR-03 | Session Management | Implemented & Verified | 100% |
+| SR-04 | Input Validation and Output Encoding | Implemented & Verified | 100% |
+| SR-05 | Logging and Rate Limiting | Implemented & Verified | 100% |

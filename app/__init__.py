@@ -9,10 +9,10 @@ def create_app(config_name=None):
     load_dotenv()
 
     if config_name is None:
-        config_name = os.getenv("FLASK_ENV", "development")
+        config_name = os.getenv("FLASK_ENV", "production")
 
     app = Flask(__name__)
-    app.config.from_object(config_by_name.get(config_name, config_by_name["development"]))
+    app.config.from_object(config_by_name.get(config_name, config_by_name["production"]))
     if config_name == "production":
         key = app.config.get("SECRET_KEY")
         if not key or key == DEV_FALLBACK_KEY:
