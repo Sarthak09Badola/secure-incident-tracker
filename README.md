@@ -35,7 +35,7 @@ secure-incident-tracker/
 ## 4. Setup & Installation
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/Sarthak09Badola/secure-incident-tracker.git](https://github.com/Sarthak09Badola/secure-incident-tracker.git)
+   git clone https://github.com/Sarthak09Badola/secure-incident-tracker.git
    cd secure-incident-tracker
    ```
 2. Create and activate a virtual environment:
@@ -50,7 +50,7 @@ secure-incident-tracker/
    ```bash
    pip install -r requirements.txt
    ```
-4. Configure environment variables (create a `.env` file in the root directory):
+4. Configure environment variables (create a `.env` file in the root directory — **required for local runs**, as the app defaults to `production` and refuses to start without a real `SECRET_KEY`):
    ```env
    SECRET_KEY=your-strong-random-secret-key
    FLASK_ENV=development
