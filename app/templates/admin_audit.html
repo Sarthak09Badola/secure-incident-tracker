@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin - Audit Logs{% endblock %}
+{% block content %}
+<h2>Security Audit Logs (Latest 100)</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Timestamp</th>
+      <th>User ID</th>
+      <th>Event</th>
+      <th>Target</th>
+      <th>IP Address</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for log in logs %}
+    <tr>
+      <td>{{ log.timestamp }}</td>
+      <td>{{ log.user_id or "Anonymous" }}</td>
+      <td>{{ log.action or log.event or "" }}</td>
+      <td>{{ log.target or "" }}</td>
+      <td>{{ log.ip_address or "" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin - Users{% endblock %}
+{% block content %}
+<h2>User Management</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Failed Attempts</th>
+      <th>Locked Until</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.id }}</td>
+      <td>{{ user.username }}</td>
+      <td>{{ user.role }}</td>
+      <td>{{ "Active" if user.is_active else "Disabled" }}</td>
+      <td>{{ user.failed_attempts or 0 }}</td>
+      <td>{{ user.locked_until or "—" }}</td>
+      <td>
+        {% if user.id != current_user.id %}
+        <form method="POST" action="{{ url_for('admin.toggle_active', user_id=user.id) }}" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">{{ "Disable" if user.is_active else "Enable" }}</button>
+        </form>
+        {% endif %}
+        {% if user.locked_until or (user.failed_attempts and user.failed_attempts > 0) %}
+        <form method="POST" action="{{ url_for('admin.unlock_user', user_id=user.id) }}" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">Unlock</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
